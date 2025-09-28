@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bat Ball Stump Game</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .bat { background-color: #ff9800; color: white; }
+    .ball { background-color: #2196f3; color: white; }
+    .stump { background-color: #4caf50; color: white; }
+
+    #result {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bat Ball Stump Game</h1>
+  <div class="btn-container">
+    <button class="bat" onclick="playGame('Bat')">Bat</button>
+    <button class="ball" onclick="playGame('Ball')">Ball</button>
+    <button class="stump" onclick="playGame('Stump')">Stump</button>
+  </div>
+  <div id="result"></div>
+
+  <script>
+    function playGame(userChoice) {
+      // Generate random choice for computer
+      let randomNumber = Math.random() * 3;
+      let computerChoice;
+
+      if (randomNumber <= 1) {
+        computerChoice = 'Bat';
+      } else if (randomNumber <= 2) {
+        computerChoice = 'Ball';
+      } else {
+        computerChoice = 'Stump';
+      }
+
+      let result = "";
+
+      // Game logic
+      if (userChoice === computerChoice) {
+        result = "It's a tie!";
+      } else if (
+        (userChoice === 'Bat' && computerChoice === 'Ball') ||
+        (userChoice === 'Ball' && computerChoice === 'Stump') ||
+        (userChoice === 'Stump' && computerChoice === 'Bat')
+      ) {
+        result = "🎉 You won!";
+      } else {
+        result = "😢 Computer won!";
+      }
+
+      // Display result
+      document.getElementById("result").innerHTML = 
+        `You chose <b>${userChoice}</b><br>Computer chose <b>${computerChoice}</b><br><br>${result}`;
+    }
+  </script>
+</body>
+</html>
